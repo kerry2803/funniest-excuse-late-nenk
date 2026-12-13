@@ -3,8 +3,8 @@
 from pathlib import Path
 
 ENTRY = (
-    "A goose union picketed my driveway at 8:05, and crossing meant "
-    "honking at labour I respect more than punctuality."
+    "My barber's clippers died at 8:10 halfway through, so I waited "
+    "20 minutes wearing one sideburn like a warning to the next customer."
 )
 
 
@@ -16,8 +16,11 @@ def main() -> None:
     assert "\r" not in ENTRY and "\t" not in ENTRY, "no control whitespace"
     assert ENTRY.endswith("."), "excuse reads as one finished sentence"
     assert len(ENTRY.split()) >= 8, "enough words to land the joke"
-    # Specificity guard: a concrete clock time anchors the lateness.
-    assert "8:05" in ENTRY, "keep the specific time anchor"
+    # Specificity guards: clock time, wait length and the one-sideburn
+    # image all anchor the same half-finished-haircut beat.
+    assert "8:10" in ENTRY, "keep the specific time anchor"
+    assert "20 minutes" in ENTRY, "keep the quantified wait"
+    assert "one sideburn" in ENTRY, "keep the visual punchline"
     out = Path("/output/entry.txt")
     try:
         out.parent.mkdir(parents=True, exist_ok=True)

@@ -10,6 +10,14 @@ ENTRY = (
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 200, len(ENTRY)
+    # Shape guards: the excuse must stay a single clean, printable line.
+    assert ENTRY.strip() == ENTRY, "no leading/trailing whitespace"
+    assert ENTRY, "entry must not be empty"
+    assert "\r" not in ENTRY and "\t" not in ENTRY, "no control whitespace"
+    assert ENTRY.endswith("."), "excuse reads as one finished sentence"
+    assert len(ENTRY.split()) >= 8, "enough words to land the joke"
+    # Specificity guard: a concrete clock time anchors the lateness.
+    assert "8:05" in ENTRY, "keep the specific time anchor"
     out = Path("/output/entry.txt")
     try:
         out.parent.mkdir(parents=True, exist_ok=True)

@@ -6,6 +6,10 @@
 
 Write ONE funny line: the best excuse for being late. Top 5 paid from a $2 pool.
 
+The entry turns a blocked driveway into a labour dispute: a goose union is
+picketing at a specific time, so driving through would mean honking at workers
+the narrator respects more than being on time — the excuse is the principle.
+
 ## Run it
 
 ```sh
